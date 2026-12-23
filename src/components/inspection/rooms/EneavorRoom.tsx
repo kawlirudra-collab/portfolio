@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Globe, Layers, Network } from 'lucide-react';
 import { DROPS } from '../../../data/drops';
+import { assetUrl } from '../../../lib/files';
 import { TabPills } from '../../ui/Primitives';
 import { DossierPanel, LiveFrame, SplitLayout } from '../InspectionPrimitives';
 
@@ -65,8 +66,8 @@ export function EneavorRoom() {
                       url="https://eneavor.com/"
                       title="Eneavor Tech Services live website"
                       accent="#F6F6F4"
-                      fallbackImage="/assets/eneavor/eneavor-preview.png"
-                      fallbackImage2="/assets/eneavor/eneavor-preview.jpg"
+                      fallbackImage={assetUrl('/assets/eneavor/eneavor-preview.png')}
+                      fallbackImage2={assetUrl('/assets/eneavor/eneavor-preview.jpg')}
                       autoFallbackMs={9000}
                       dark
                     />

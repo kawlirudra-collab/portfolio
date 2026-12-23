@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/files';
+
 export const CONTACT = {
   name: 'Rudra Kawli',
   city: 'Mumbai, India',
@@ -129,7 +131,7 @@ export const CV_TRACKS: CvTrack[] = [
     shortLabel: "Founder's Office",
     receiptLabel: "Founder's Office",
     buttonLabel: "Download Founder's Office CV",
-    url: '/cv/Rudra-Kawli-Founders-Office-CV.pdf',
+    url: assetUrl('/cv/Rudra-Kawli-Founders-Office-CV.pdf'),
     filename: 'Rudra-Kawli-Founders-Office-CV.pdf',
   },
   {
@@ -137,7 +139,7 @@ export const CV_TRACKS: CvTrack[] = [
     shortLabel: 'Creative Tech / Brand',
     receiptLabel: 'Creative Tech / Brand',
     buttonLabel: 'Download Creative Tech CV',
-    url: '/cv/Rudra-Kawli-Creative-Tech-CV.pdf',
+    url: assetUrl('/cv/Rudra-Kawli-Creative-Tech-CV.pdf'),
     filename: 'Rudra-Kawli-Creative-Tech-CV.pdf',
   },
   {
@@ -145,7 +147,7 @@ export const CV_TRACKS: CvTrack[] = [
     shortLabel: 'Brand Marketing',
     receiptLabel: 'Brand Marketing',
     buttonLabel: 'Download Brand Marketing CV',
-    url: '/cv/Rudra-Kawli-Marketing-Associate-CV.pdf',
+    url: assetUrl('/cv/Rudra-Kawli-Marketing-Associate-CV.pdf'),
     filename: 'Rudra-Kawli-Marketing-Associate-CV.pdf',
   },
 ];

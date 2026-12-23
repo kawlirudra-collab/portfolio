@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DROPS, FUMBL_OBJECTS } from '../../../data/drops';
+import { assetUrl } from '../../../lib/files';
 import { FadeImage } from '../../ui/FadeImage';
 import { TabPills } from '../../ui/Primitives';
 import { DossierPanel, LiveFrame, SplitLayout } from '../InspectionPrimitives';
@@ -52,7 +53,7 @@ export function FumblRoom() {
                 >
                   <div className="relative w-full max-w-[740px] overflow-hidden rounded-xl border border-obsidian/10 bg-cream shadow-[0_24px_60px_-20px_rgba(20,21,23,0.22)]">
                     <video
-                      src="/assets/fumbl/fumbl-demo.mp4"
+                      src={assetUrl('/assets/fumbl/fumbl-demo.mp4')}
                       autoPlay
                       muted
                       loop
@@ -63,7 +64,7 @@ export function FumblRoom() {
                     <div className="pointer-events-none absolute left-4 top-4 flex items-center rounded-md border border-obsidian/10 bg-alabaster/95 px-2.5 py-1.5 shadow-md backdrop-blur-sm">
                       {logoCutoutOk ? (
                         <img
-                          src="/assets/fumbl/fumbl-logo-cutout.png"
+                          src={assetUrl('/assets/fumbl/fumbl-logo-cutout.png')}
                           alt="fumbl."
                           onError={() => setLogoCutoutOk(false)}
                           className="h-5 w-auto object-contain"
@@ -71,7 +72,7 @@ export function FumblRoom() {
                       ) : (
                         <div className="h-5 w-16 overflow-hidden bg-white">
                           <img
-                            src="/assets/fumbl/fumbl-logo.png"
+                            src={assetUrl('/assets/fumbl/fumbl-logo.png')}
                             alt="fumbl."
                             className="h-full w-full scale-[2.2] object-cover"
                           />

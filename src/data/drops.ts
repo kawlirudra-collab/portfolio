@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/files';
+
 export type SlotId = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
 export const ORDER: SlotId[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -48,10 +50,10 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagLabel: 'A1 · fumbl.',
     tagSub: '3D D2C',
     lcdLines: ['A1 · fumbl.', 'BRAND + 3D WEB', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-fumbl.png',
+    cutout: assetUrl('/assets/vending/cutouts/slot-fumbl.png'),
     preloadMedia: [
-      '/assets/fumbl/ashtray-original.png',
-      '/assets/fumbl/fumbl-logo.png',
+      assetUrl('/assets/fumbl/ashtray-original.png'),
+      assetUrl('/assets/fumbl/fumbl-logo.png'),
     ],
     kindLabel: 'CONCEPT BUILD · 2026',
     subtitle: 'Experimental D2C Object Studio',
@@ -84,11 +86,11 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagLabel: 'A2 · YELLOW TAG',
     tagSub: 'HARDWARE',
     lcdLines: ['A2 · YELLOW TAG', 'BRAND + HARDWARE', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-yellow-tag.png',
+    cutout: assetUrl('/assets/vending/cutouts/slot-yellow-tag.png'),
     preloadMedia: [
-      '/assets/yellow-tag/yt-tag.jpg',
-      '/assets/yellow-tag/yt-morph-tag.jpg',
-      '/assets/yellow-tag/yt-mascot-solo.jpg',
+      assetUrl('/assets/yellow-tag/yt-tag.jpg'),
+      assetUrl('/assets/yellow-tag/yt-morph-tag.jpg'),
+      assetUrl('/assets/yellow-tag/yt-mascot-solo.jpg'),
     ],
     kindLabel: 'CONCEPT BUILD · 2026',
     subtitle: 'Satirical D2C Travel Hardware',
@@ -113,7 +115,7 @@ export const DROPS: Record<SlotId, DropItem> = {
       'Satirical luxury travel hardware, a full campaign and a live 2.5D storefront, priced at $45 with a landed cost under $12.',
     externalUrl: 'https://kawlirudra-collab.github.io/THE-YELLOW-TAG/',
     externalLabel: 'Visit Live Store',
-    deckUrl: '/decks/yellow-tag-pitch-deck.pdf',
+    deckUrl: assetUrl('/decks/yellow-tag-pitch-deck.pdf'),
     deckLabel: 'Open Pitch Deck (14 Slides)',
   },
   B1: {
@@ -123,11 +125,11 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagLabel: 'B1 · xenie',
     tagSub: 'APP + MATH',
     lcdLines: ['B1 · xenie', 'APP + UNIT ECON', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-xenie.png',
+    cutout: assetUrl('/assets/vending/cutouts/slot-xenie.png'),
     preloadMedia: [
-      '/assets/xenie/xenie-hero.jpg',
-      '/assets/xenie/xenie-phone-mockup.jpg',
-      '/assets/xenie/xenie-app-icon.jpg',
+      assetUrl('/assets/xenie/xenie-hero.jpg'),
+      assetUrl('/assets/xenie/xenie-phone-mockup.jpg'),
+      assetUrl('/assets/xenie/xenie-app-icon.jpg'),
     ],
     kindLabel: 'VENTURE CASE STUDY · 2026',
     subtitle: 'Social Fashion Marketplace',
@@ -150,7 +152,7 @@ export const DROPS: Record<SlotId, DropItem> = {
     },
     oneLiner:
       'Social fashion marketplace where verified shoppers post try-on reviews, backed by a 3D identity and a working unit economics model.',
-    deckUrl: '/decks/xenie-pitch-deck.pdf',
+    deckUrl: assetUrl('/decks/xenie-pitch-deck.pdf'),
     deckLabel: 'Open Pitch Deck (17 Slides)',
   },
   B2: {
@@ -160,8 +162,8 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagLabel: 'B2 · ENEAVOR',
     tagSub: 'B2B LIVE',
     lcdLines: ['B2 · ENEAVOR', 'B2B WEB · LIVE', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-eneavor.png',
-    preloadMedia: ['/assets/eneavor/eneavor-preview.png'],
+    cutout: assetUrl('/assets/vending/cutouts/slot-eneavor.png'),
+    preloadMedia: [assetUrl('/assets/eneavor/eneavor-preview.png')],
     kindLabel: 'VERIFIED CLIENT WORK · FULL-TIME · 2025–26',
     subtitle: 'B2B Brand & Web Overhaul',
     eyebrow: 'B2 · BRAND & DESIGN CONSULTANT (FULL-TIME) · JUL 2025 – JAN 2026',
@@ -193,7 +195,7 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagLabel: 'C1 · DOSSIER',
     tagSub: 'EXPERIENCE',
     lcdLines: ['C1 · DOSSIER', 'EXPERIENCE + CV', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-dossier.png',
+    cutout: assetUrl('/assets/vending/cutouts/slot-dossier.png'),
     preloadMedia: [],
     kindLabel: 'VERIFIED TRACK RECORD',
     subtitle: 'Experience, Education & Skills',
@@ -218,7 +220,7 @@ export const DROPS: Record<SlotId, DropItem> = {
     tagSub: 'IN STOCK',
     tagBadge: 'IN STOCK',
     lcdLines: ['C2 · HIRE RUDRA', 'ZERO NOTICE', 'CLICK TO DISPENSE'],
-    cutout: '/assets/vending/cutouts/slot-hire.png',
+    cutout: assetUrl('/assets/vending/cutouts/slot-hire.png'),
     preloadMedia: [],
     kindLabel: 'AVAILABLE NOW',
     subtitle: 'Choose a Role, Take the CV',
@@ -244,13 +246,13 @@ export interface FumblObject {
 }
 
 export const FUMBL_OBJECTS: FumblObject[] = [
-  { num: '01', title: '01 · The Original', src: '/assets/fumbl/ashtray-original.png' },
-  { num: '02', title: '02 · Morning After', src: '/assets/fumbl/ashtray-morning-after.png' },
-  { num: '03', title: '03 · Chatterbox', src: '/assets/fumbl/ashtray-chatterbox.png' },
-  { num: '04', title: '04 · Pure Irony', src: '/assets/fumbl/ashtray-irony.png' },
-  { num: '05', title: '05 · Open Wide', src: '/assets/fumbl/ashtray-mouth.png' },
-  { num: '06', title: '06 · Pond Break', src: '/assets/fumbl/ashtray-frog.png' },
-  { num: '07', title: '07 · Friday Night', src: '/assets/fumbl/ashtray-friday-night.png' },
+  { num: '01', title: '01 · The Original', src: assetUrl('/assets/fumbl/ashtray-original.png') },
+  { num: '02', title: '02 · Morning After', src: assetUrl('/assets/fumbl/ashtray-morning-after.png') },
+  { num: '03', title: '03 · Chatterbox', src: assetUrl('/assets/fumbl/ashtray-chatterbox.png') },
+  { num: '04', title: '04 · Pure Irony', src: assetUrl('/assets/fumbl/ashtray-irony.png') },
+  { num: '05', title: '05 · Open Wide', src: assetUrl('/assets/fumbl/ashtray-mouth.png') },
+  { num: '06', title: '06 · Pond Break', src: assetUrl('/assets/fumbl/ashtray-frog.png') },
+  { num: '07', title: '07 · Friday Night', src: assetUrl('/assets/fumbl/ashtray-friday-night.png') },
 ];
 
 export interface YellowTagProduct {
@@ -266,24 +268,24 @@ export const YELLOW_TAG_PRODUCTS: YellowTagProduct[] = [
   {
     id: 'tag',
     label: '01 Bare Fare Tag',
-    studioSrc: '/assets/yellow-tag/yt-tag.jpg',
-    morphSrc: '/assets/yellow-tag/yt-morph-tag.jpg',
+    studioSrc: assetUrl('/assets/yellow-tag/yt-tag.jpg'),
+    morphSrc: assetUrl('/assets/yellow-tag/yt-morph-tag.jpg'),
     caption: 'The banana, travelling light',
     spec: '8 oz solid brass with a blank enamel face',
   },
   {
     id: 'vessel',
     label: '02 Personal Item Vessel',
-    studioSrc: '/assets/yellow-tag/yt-vessel.jpg',
-    morphSrc: '/assets/yellow-tag/yt-morph-vessel.jpg',
+    studioSrc: assetUrl('/assets/yellow-tag/yt-vessel.jpg'),
+    morphSrc: assetUrl('/assets/yellow-tag/yt-morph-vessel.jpg'),
     caption: 'The banana, 100 ml at a time',
     spec: '100 ml TSA compliant ceramic vessel',
   },
   {
     id: 'wallet',
     label: '03 Zone 4 Wallet',
-    studioSrc: '/assets/yellow-tag/yt-wallet.jpg',
-    morphSrc: '/assets/yellow-tag/yt-morph-wallet.jpg',
+    studioSrc: assetUrl('/assets/yellow-tag/yt-wallet.jpg'),
+    morphSrc: assetUrl('/assets/yellow-tag/yt-morph-wallet.jpg'),
     caption: 'The banana, boarding last',
     spec: 'Corrugated aluminium boarding pass wallet',
   },

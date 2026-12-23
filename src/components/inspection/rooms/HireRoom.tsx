@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Copy, Download, MessageCircle, Phone } from 'lucide-react';
 import { DROPS } from '../../../data/drops';
 import { CONTACT, CV_TRACKS, type CvTrackId } from '../../../data/profile';
-import { copyText, downloadIfExists, MISSING_CV_TOAST } from '../../../lib/files';
+import { assetUrl, copyText, downloadIfExists, MISSING_CV_TOAST } from '../../../lib/files';
 import { useToast } from '../../ui/ToastProvider';
 import { SplitLayout } from '../InspectionPrimitives';
 
@@ -63,7 +63,7 @@ export function HireRoom() {
               className="group relative z-10 cursor-pointer focus:outline-none"
             >
               <img
-                src="/assets/vending/cutouts/slot-hire.png"
+                src={assetUrl('/assets/vending/cutouts/slot-hire.png')}
                 alt="Big red button under a flip-up glass cover"
                 draggable={false}
                 className="h-auto w-[210px] select-none object-contain transition-all duration-200 desk:w-[270px]"

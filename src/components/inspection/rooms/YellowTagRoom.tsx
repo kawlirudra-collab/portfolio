@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DROPS, YELLOW_TAG_PRODUCTS } from '../../../data/drops';
+import { assetUrl } from '../../../lib/files';
 import { FadeImage } from '../../ui/FadeImage';
 import { TabPills } from '../../ui/Primitives';
 import { DossierPanel, LiveFrame, PdfEmbed, SplitLayout } from '../InspectionPrimitives';
@@ -125,7 +126,7 @@ export function YellowTagRoom() {
                     <div className="flex w-32 shrink-0 flex-col overflow-hidden rounded-lg border border-obsidian/15 bg-white shadow-md desk:mb-1">
                       <div className="aspect-[3/4] w-full overflow-hidden bg-[#EDEDED]">
                         <img
-                          src="/assets/yellow-tag/yt-mascot-solo.jpg"
+                          src={assetUrl('/assets/yellow-tag/yt-mascot-solo.jpg')}
                           alt="The weary banana mascot"
                           className="h-full w-full scale-[1.06] object-cover"
                         />
@@ -192,7 +193,7 @@ export function YellowTagRoom() {
                   className="h-full"
                 >
                   <PdfEmbed
-                    url="/decks/yellow-tag-pitch-deck.pdf"
+                    url={assetUrl('/decks/yellow-tag-pitch-deck.pdf')}
                     label="Open Pitch Deck (14 Slides)"
                     accent="#FFD100"
                     dark={false}

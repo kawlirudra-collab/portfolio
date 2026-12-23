@@ -4,6 +4,11 @@ export const MISSING_CV_TOAST =
 export const DECK_REQUEST_TOAST =
   "Email rudrakawli06@gmail.com and I'll send the full deck the same day.";
 
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base}${path.replace(/^\/+/, '')}`;
+}
+
 /**
  * Checks whether a static file genuinely exists in the site's static folder.
  * Guards against Vite's SPA fallback returning index.html with HTTP 200.

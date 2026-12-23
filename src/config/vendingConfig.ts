@@ -1,4 +1,5 @@
 import type { SlotId } from '../data/drops';
+import { assetUrl } from '../lib/files';
 
 /**
  * Anchor semantics (% of the 16:9 stage container):
@@ -38,8 +39,8 @@ export interface VendingConfig {
   glass: RectBox;
 }
 
-export const STAGE_BG = '/assets/vending/vending-stage-clean.png';
-export const STAGE_BG_FALLBACK = '/assets/vending/vending-stage-bg.png';
+export const STAGE_BG = assetUrl('/assets/vending/vending-stage-clean.png');
+export const STAGE_BG_FALLBACK = assetUrl('/assets/vending/vending-stage-bg.png');
 export const CALIBRATION_STORAGE_KEY = 'rudra-vending-calibration-v1';
 
 export const DEFAULT_CONFIG: VendingConfig = {

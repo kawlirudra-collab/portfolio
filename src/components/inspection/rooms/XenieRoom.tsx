@@ -2,25 +2,26 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle } from 'lucide-react';
 import { DROPS } from '../../../data/drops';
+import { assetUrl } from '../../../lib/files';
 import { FadeImage } from '../../ui/FadeImage';
 import { TabPills } from '../../ui/Primitives';
 import { DossierPanel, PdfEmbed, SplitLayout } from '../InspectionPrimitives';
 
 const IDENTITY_CARDS = [
   {
-    src: '/assets/xenie/xenie-icon-fit.jpg',
+    src: assetUrl('/assets/xenie/xenie-icon-fit.jpg'),
     title: 'Verified Fit',
     sub: "Every video shows the creator's height and size",
     glow: 'hover:shadow-[0_0_24px_rgba(184,255,0,0.35)] hover:border-xn-lime',
   },
   {
-    src: '/assets/xenie/xenie-icon-payout.jpg',
+    src: assetUrl('/assets/xenie/xenie-icon-payout.jpg'),
     title: 'Earn on Kept Orders',
     sub: '+€3.50 released once the return window closes',
     glow: 'hover:shadow-[0_0_24px_rgba(255,62,165,0.35)] hover:border-xn-pink',
   },
   {
-    src: '/assets/xenie/xenie-icon-bag.jpg',
+    src: assetUrl('/assets/xenie/xenie-icon-bag.jpg'),
     title: 'Shoppable Video',
     sub: 'Tap or scan to buy the exact item on screen',
     glow: 'hover:shadow-[0_0_24px_rgba(184,255,0,0.35)] hover:border-xn-lime',
@@ -257,7 +258,7 @@ export function XenieRoom() {
                   {/* Hero banner */}
                   <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
                     <FadeImage
-                      src="/assets/xenie/xenie-hero.jpg"
+                      src={assetUrl('/assets/xenie/xenie-hero.jpg')}
                       alt="xenie brand artwork in puffy 3D lettering"
                       className="aspect-[16/9] w-full scale-[1.06] object-cover"
                     />
@@ -267,7 +268,7 @@ export function XenieRoom() {
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1.15fr_0.85fr]">
                     <div className="overflow-hidden rounded-xl border border-white/10 bg-[#141519]">
                       <FadeImage
-                        src="/assets/xenie/xenie-phone-mockup.jpg"
+                        src={assetUrl('/assets/xenie/xenie-phone-mockup.jpg')}
                         alt="xenie mobile feed UI mockup"
                         className="aspect-[4/5] w-full scale-[1.06] object-cover object-top"
                       />
@@ -276,7 +277,7 @@ export function XenieRoom() {
                       <div className="flex flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141519] p-4">
                         <div className="aspect-square w-36 overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
                           <img
-                            src="/assets/xenie/xenie-app-icon.jpg"
+                            src={assetUrl('/assets/xenie/xenie-app-icon.jpg')}
                             alt="xenie 3D app icon"
                             className="h-full w-full scale-[1.06] object-cover"
                           />
@@ -287,7 +288,7 @@ export function XenieRoom() {
                       </div>
                       <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#141519] px-4 py-3">
                         <img
-                          src="/assets/xenie/xenie-icon-video.png"
+                          src={assetUrl('/assets/xenie/xenie-icon-video.png')}
                           alt="xenie play icon"
                           className="h-9 w-9 shrink-0 object-contain"
                         />
@@ -350,7 +351,7 @@ export function XenieRoom() {
                   className="h-full"
                 >
                   <PdfEmbed
-                    url="/decks/xenie-pitch-deck.pdf"
+                    url={assetUrl('/decks/xenie-pitch-deck.pdf')}
                     label="Open Pitch Deck (17 Slides)"
                     accent="#B8FF00"
                     dark
