@@ -5,7 +5,7 @@ import { usePortfolio } from '../../state/PortfolioContext';
 const IDLE_LINES = ['RUDRA KAWLI', 'BRAND · DESIGN · WEB', 'SELECT A1–C2'];
 
 export function LcdDisplay() {
-  const { config, hoveredId, activeId, phase, codeBuffer, lcdFlash } = usePortfolio();
+  const { config, hoveredId, activeId, phase, codeBuffer, lcdFlash, isDesktop } = usePortfolio();
   const [idleIdx, setIdleIdx] = useState(0);
   const [hoverIdx, setHoverIdx] = useState(0);
   const [flashOn, setFlashOn] = useState(false);
@@ -76,11 +76,11 @@ export function LcdDisplay() {
       }}
     >
       <div className="lcd-scan absolute inset-0 opacity-75" />
-      <div className="relative flex h-full flex-col justify-between p-[calc(var(--su)*0.32)]">
+      <div className={`relative flex h-full flex-col justify-between ${isDesktop ? 'p-[calc(var(--su)*0.32)]' : 'p-[2.5px]'}`}>
         {/* Micro status header */}
         <div
           className="flex items-center justify-between text-[#C8BEA8]/75"
-          style={{ fontSize: 'clamp(7px, calc(var(--su) * 0.3), 9px)' }}
+          style={{ fontSize: isDesktop ? 'clamp(7px, calc(var(--su) * 0.3), 9px)' : '4.2px' }}
         >
           <span className="truncate">NOW SERVING</span>
           <span className="ml-0.5 inline-block h-[4px] w-[4px] shrink-0 animate-pulse rounded-full bg-[#FFD100]" />
@@ -90,7 +90,7 @@ export function LcdDisplay() {
         <div
           className="my-auto break-words text-center font-bold leading-[1.2] tracking-[0.04em]"
           style={{
-            fontSize: 'clamp(8px, calc(var(--su) * 0.48), 11.5px)',
+            fontSize: isDesktop ? 'clamp(8px, calc(var(--su) * 0.48), 11.5px)' : 'clamp(5.8px, calc(var(--su) * 0.58), 7.5px)',
             color: isDispensing
               ? flashOn
                 ? '#F6F3E6'
@@ -109,7 +109,7 @@ export function LcdDisplay() {
         {/* Bottom micro line */}
         <div
           className="truncate text-center tracking-[0.08em] text-[#C8BEA8]/70"
-          style={{ fontSize: 'clamp(7px, calc(var(--su) * 0.28), 8.5px)' }}
+          style={{ fontSize: isDesktop ? 'clamp(7px, calc(var(--su) * 0.28), 8.5px)' : '4.2px' }}
         >
           {subLine}
         </div>

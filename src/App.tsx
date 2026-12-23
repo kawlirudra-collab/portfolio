@@ -7,7 +7,6 @@ import { CalibrationDrawer } from './components/machine/CalibrationDrawer';
 import { StudioHud } from './components/hud/StudioHud';
 import { InspectionRoom } from './components/inspection/InspectionRoom';
 import { FastIndex } from './components/FastIndex';
-import { MobileShowcase } from './components/MobileShowcase';
 
 function PortfolioShell() {
   const { isDesktop, view } = usePortfolio();
@@ -17,14 +16,12 @@ function PortfolioShell() {
       <AnimatePresence mode="wait">
         {view === 'index' ? (
           <FastIndex key="index" />
-        ) : isDesktop ? (
+        ) : (
           <div key="machine" className="fixed inset-0">
             <VendingStage />
             <StudioHud />
-            <CalibrationDrawer />
+            {isDesktop && <CalibrationDrawer />}
           </div>
-        ) : (
-          <MobileShowcase key="mobile" />
         )}
       </AnimatePresence>
       <InspectionRoom />

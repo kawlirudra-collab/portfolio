@@ -32,6 +32,8 @@ interface PortfolioContextValue {
   activeId: SlotId;
   hoveredId: SlotId | null;
   setHoveredId: (id: SlotId | null) => void;
+  keypadZoomed: boolean;
+  setKeypadZoomed: (zoomed: boolean) => void;
   codeBuffer: string;
   lcdFlash: string | null;
   hasDispensed: boolean;
@@ -77,10 +79,11 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const isDesktop = useMediaQuery('(min-width: 900px)');
   const prefersReduced = useReducedMotion();
 
-  const [view, setView] = useState<ViewMode>('machine');
+  const [view, setViewState] = useState<ViewMode>('machine');
   const [phase, setPhase] = useState<StagePhase>('idle');
   const [activeId, setActiveId] = useState<SlotId>('A1');
   const [hoveredId, setHoveredIdState] = useState<SlotId | null>(null);
+  const [keypadZoomed, setKeypadZoomed] = useState(false);
   const [codeBuffer, setCodeBuffer] = useState('');
   const [lcdFlash, setLcdFlash] = useState<string | null>(null);
   const [hasDispensed, setHasDispensed] = useState(false);
@@ -105,6 +108,15 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
     };
   }, [clearPhaseTimers]);
+
+  useEffect(() => {
+    if (isDesktop) setKeypadZoomed(false);
+  }, [isDesktop]);
+
+  const setView = useCallback((v: ViewMode) => {
+    if (v === 'index') setKeypadZoomed(false);
+    setViewState(v);
+  }, []);
 
   const setConfig = useCallback((next: VendingConfig) => {
     setConfigState(next);
@@ -151,10 +163,11 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       setActiveId(id);
       setHasDispensed(true);
       setHoveredIdState(null);
+      setKeypadZoomed(false);
       setCodeBuffer('');
       setLcdFlash(null);
 
-      if (prefersReduced || !isDesktop) {
+      if (prefersReduced) {
         setPhase('inspect');
         return;
       }
@@ -169,16 +182,17 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         }, TOTAL),
       );
     },
-    [phase, clearPhaseTimers, prefersReduced, isDesktop],
+    [phase, clearPhaseTimers, prefersReduced],
   );
 
   const openDirect = useCallback(
     (id: SlotId) => {
       clearPhaseTimers();
-      setView('machine');
+      setViewState('machine');
       setActiveId(id);
       setHasDispensed(true);
       setHoveredIdState(null);
+      setKeypadZoomed(false);
       setCodeBuffer('');
       setLcdFlash(null);
       setPhase('inspect');
@@ -191,7 +205,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     clearPhaseTimers();
     setCodeBuffer('');
     setLcdFlash(null);
-    if (prefersReduced || !isDesktop) {
+    if (prefersReduced) {
       setPhase('idle');
       return;
     }
@@ -201,7 +215,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         setPhase('idle');
       }, RETURN_MS),
     );
-  }, [phase, clearPhaseTimers, prefersReduced, isDesktop]);
+  }, [phase, clearPhaseTimers, prefersReduced]);
 
   const next = useCallback(() => {
     setActiveId((cur) => ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
@@ -224,18 +238,30 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       if (ORDER.includes(code as SlotId)) {
         const slot = code as SlotId;
         setCodeBuffer(slot);
-        flashLcd(`CODE: ${slot}`, 280);
-        timersRef.current.push(
-          window.setTimeout(() => {
-            dispense(slot);
-          }, 250),
-        );
+        if (keypadZoomed) {
+          flashLcd(`CODE: ${slot}`, 520);
+          timersRef.current.push(
+            window.setTimeout(() => {
+              setKeypadZoomed(false);
+            }, 220),
+            window.setTimeout(() => {
+              dispense(slot);
+            }, 480),
+          );
+        } else {
+          flashLcd(`CODE: ${slot}`, 280);
+          timersRef.current.push(
+            window.setTimeout(() => {
+              dispense(slot);
+            }, 250),
+          );
+        }
       } else {
         setCodeBuffer('');
         flashLcd('NO SUCH SHELF', 900);
       }
     },
-    [dispense, flashLcd],
+    [dispense, flashLcd, keypadZoomed],
   );
 
   const pressKey = useCallback(
@@ -354,6 +380,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         if (calibrationOpen) {
           e.preventDefault();
           setCalibrationOpen(false);
+        } else if (keypadZoomed) {
+          e.preventDefault();
+          setKeypadZoomed(false);
         } else if (phase === 'inspect' || phase === 'zooming' || phase === 'dropping') {
           e.preventDefault();
           closeRoom();
@@ -409,7 +438,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [view, isDesktop, phase, calibrationOpen, closeRoom, next, prev, pressKey, nudgeTarget]);
+  }, [view, setView, isDesktop, phase, calibrationOpen, keypadZoomed, closeRoom, next, prev, pressKey, nudgeTarget]);
 
   return (
     <PortfolioContext.Provider
@@ -420,6 +449,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         activeId,
         hoveredId,
         setHoveredId,
+        keypadZoomed,
+        setKeypadZoomed,
         codeBuffer,
         lcdFlash,
         hasDispensed,

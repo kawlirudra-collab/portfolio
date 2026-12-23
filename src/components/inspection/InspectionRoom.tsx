@@ -28,7 +28,7 @@ function renderRoom(id: SlotId) {
 }
 
 export function InspectionRoom() {
-  const { phase, activeId, closeRoom, next, prev, isDesktop } = usePortfolio();
+  const { phase, activeId, closeRoom, next, prev } = usePortfolio();
   const prefersReduced = useReducedMotion();
 
   const showScrim = phase === 'zooming' || phase === 'inspect';
@@ -42,7 +42,7 @@ export function InspectionRoom() {
     <>
       {/* Studio-matched dissolve scrim between camera zoom and room */}
       <AnimatePresence>
-        {showScrim && isDesktop && !prefersReduced && (
+        {showScrim && !prefersReduced && (
           <motion.div
             key="zoom-scrim"
             initial={{ opacity: 0 }}
@@ -65,10 +65,10 @@ export function InspectionRoom() {
             role="dialog"
             aria-modal="true"
             aria-label={`${drop.id} ${drop.title}`}
-            initial={isDesktop && !prefersReduced ? { opacity: 0 } : { y: '100%', opacity: 0.9 }}
-            animate={isDesktop && !prefersReduced ? { opacity: 1 } : { y: 0, opacity: 1 }}
-            exit={isDesktop && !prefersReduced ? { opacity: 0 } : { y: '100%', opacity: 0.85 }}
-            transition={{ duration: isDesktop ? 0.35 : 0.32, ease: EASE }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
             className="fixed inset-0 z-40 flex flex-col bg-alabaster"
           >
             {/* Persistent Top Navigation Bar */}

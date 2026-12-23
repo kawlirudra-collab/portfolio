@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
 import { STAGE_BG, STAGE_BG_FALLBACK } from '../../config/vendingConfig';
 import { EASE, ZOOM_MS, ZOOM_ORIGIN, ZOOM_SCALE } from '../../config/motion';
 import { DROPS, ORDER, type SlotId } from '../../data/drops';
@@ -13,7 +14,17 @@ import { DropGhost } from './DropGhost';
 import { DebugOutlines } from './CalibrationDrawer';
 
 export function VendingStage() {
-  const { phase, hoveredId, setHoveredId, dispense, config, calibrationOpen } = usePortfolio();
+  const {
+    phase,
+    hoveredId,
+    setHoveredId,
+    dispense,
+    config,
+    calibrationOpen,
+    isDesktop,
+    keypadZoomed,
+    setKeypadZoomed,
+  } = usePortfolio();
   const rect = useStageSize();
   const [bgSrc, setBgSrc] = useState(STAGE_BG);
 
@@ -38,7 +49,7 @@ export function VendingStage() {
   const glassY = useTransform(smoothY, [-1, 1], [3, -3]);
 
   useEffect(() => {
-    if (phase !== 'idle') {
+    if (!isDesktop || phase !== 'idle') {
       mouseX.set(0);
       mouseY.set(0);
       return;
@@ -59,10 +70,26 @@ export function VendingStage() {
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, [phase, mouseX, mouseY]);
+  }, [isDesktop, phase, mouseX, mouseY]);
 
   const isZoomed = phase === 'zooming' || phase === 'inspect';
   const isDropping = phase === 'dropping' || phase === 'zooming';
+  const isKeypadFocused = !isDesktop && keypadZoomed && phase === 'idle';
+
+  let targetX = 0;
+  let targetY = 0;
+  let targetScale = isZoomed ? ZOOM_SCALE : 1;
+
+  if (isKeypadFocused) {
+    const s = Math.min(2.85, (rect.viewportW * 0.72) / (rect.width * 0.11));
+    const ox = 0.46 * rect.width;
+    const oy = 0.78 * rect.height;
+    const px = 0.634 * rect.width;
+    const py = 0.345 * rect.height;
+    targetScale = s;
+    targetX = rect.viewportW / 2 - rect.left - ox - s * (px - ox);
+    targetY = rect.viewportH * 0.48 - rect.top - oy - s * (py - oy);
+  }
 
   const stageStyle = {
     width: `${rect.width}px`,
@@ -73,27 +100,47 @@ export function VendingStage() {
     ['--su' as string]: `${rect.width / 100}px`,
   } as CSSProperties;
 
-  const maskStyle: CSSProperties | undefined = rect.isFeathering
-    ? {
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-        maskImage:
-          'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-      }
-    : undefined;
+  const maskStyle: CSSProperties | undefined =
+    rect.featherAxis === 'x'
+      ? {
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+        }
+      : rect.featherAxis === 'y'
+        ? {
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)',
+          }
+        : undefined;
 
   return (
     <div
       className="fixed inset-0 overflow-hidden bg-wall"
       style={{ perspective: '1500px' }}
     >
+      {/* Click-outside dismiss backdrop behind zoomed stage */}
+      {isKeypadFocused && (
+        <button
+          type="button"
+          aria-label="Close keypad zoom"
+          onClick={() => setKeypadZoomed(false)}
+          className="fixed inset-0 z-0 cursor-default bg-transparent focus:outline-none"
+        />
+      )}
+
       {/* Zoom wrapper (px positioned, never mixes x:-50% with scale) */}
       <motion.div
         className="absolute"
         style={stageStyle}
         initial={false}
         animate={{
-          scale: isZoomed ? ZOOM_SCALE : 1,
+          x: targetX,
+          y: targetY,
+          scale: targetScale,
           filter: isZoomed ? 'blur(10px)' : 'blur(0px)',
         }}
         transition={{ duration: ZOOM_MS / 1000, ease: EASE }}
@@ -161,10 +208,10 @@ export function VendingStage() {
                 key={`hit-${id}`}
                 type="button"
                 aria-label={`Dispense ${id} ${drop.title}`}
-                onMouseEnter={() => phase === 'idle' && setHoveredId(id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onFocus={() => phase === 'idle' && setHoveredId(id)}
-                onBlur={() => setHoveredId(null)}
+                onMouseEnter={() => isDesktop && phase === 'idle' && setHoveredId(id)}
+                onMouseLeave={() => isDesktop && setHoveredId(null)}
+                onFocus={() => isDesktop && phase === 'idle' && setHoveredId(id)}
+                onBlur={() => isDesktop && setHoveredId(null)}
                 onClick={() => dispense(id)}
                 disabled={phase !== 'idle'}
                 className="absolute cursor-pointer bg-transparent focus:outline-none disabled:cursor-default"
@@ -212,6 +259,16 @@ export function VendingStage() {
           {/* Live monochrome OLED display */}
           <LcdDisplay />
 
+          {/* Invisible click-outside dismiss layer below Keypad while zoomed */}
+          {isKeypadFocused && (
+            <button
+              type="button"
+              aria-label="Close keypad zoom"
+              onClick={() => setKeypadZoomed(false)}
+              className="absolute inset-0 z-10 cursor-default bg-transparent focus:outline-none"
+            />
+          )}
+
           {/* Interactive 3x3 physical keypad */}
           <Keypad />
 
@@ -222,6 +279,25 @@ export function VendingStage() {
           {calibrationOpen && <DebugOutlines />}
         </motion.div>
       </motion.div>
+
+      {/* Unobtrusive Back pill while zoomed into mobile keypad */}
+      <AnimatePresence>
+        {isKeypadFocused && (
+          <motion.button
+            key="keypad-back"
+            type="button"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            onClick={() => setKeypadZoomed(false)}
+            className="fixed left-4 top-[max(0.9rem,env(safe-area-inset-top))] z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-obsidian/15 bg-alabaster/90 px-3 py-1.5 font-sans text-[12.5px] font-medium text-obsidian shadow-sm backdrop-blur-sm"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

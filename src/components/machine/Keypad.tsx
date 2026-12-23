@@ -14,17 +14,18 @@ const KEYS = [
 ];
 
 export function Keypad() {
-  const { config, pressKey, phase } = usePortfolio();
+  const { config, pressKey, phase, isDesktop, keypadZoomed, setKeypadZoomed } = usePortfolio();
   const [padHover, setPadHover] = useState(false);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const kp = config.keypad;
+  const showMobileLegends = !isDesktop && keypadZoomed;
 
   return (
     <div
-      className="absolute grid grid-cols-3 grid-rows-3 gap-[2px]"
-      onMouseEnter={() => setPadHover(true)}
+      className={`absolute grid grid-cols-3 grid-rows-3 gap-[2px] ${showMobileLegends ? 'z-20' : ''}`}
+      onMouseEnter={() => isDesktop && setPadHover(true)}
       onMouseLeave={() => {
         setPadHover(false);
         setHoveredKey(null);
@@ -36,45 +37,67 @@ export function Keypad() {
         height: `${kp.height}%`,
       }}
     >
-      {KEYS.map((item) => {
-        const isPressed = activeKey === item.key;
-        const isKeyHover = hoveredKey === item.key;
-        return (
-          <button
-            key={item.key}
-            type="button"
-            aria-label={item.aria}
-            disabled={phase !== 'idle'}
-            onMouseEnter={() => setHoveredKey(item.key)}
-            onMouseLeave={() => setHoveredKey(null)}
-            onClick={() => {
-              setActiveKey(item.key);
-              pressKey(item.key);
-              window.setTimeout(() => setActiveKey(null), 160);
-            }}
-            className="relative flex cursor-pointer items-center justify-center rounded-[2px] font-mono font-bold transition-all duration-100 focus:outline-none disabled:cursor-default"
-            style={{
-              fontSize: 'clamp(7px, calc(var(--su) * 0.36), 10px)',
-              transform: isPressed ? 'scale(0.92)' : 'scale(1)',
-              backgroundColor: isPressed
-                ? 'rgba(137, 2, 5, 0.72)'
-                : isKeyHover
-                  ? 'rgba(0, 0, 0, 0.55)'
-                  : padHover
-                    ? 'rgba(0, 0, 0, 0.25)'
-                    : 'transparent',
-              border: isKeyHover
-                ? '1px solid rgba(246, 243, 230, 0.9)'
-                : padHover
-                  ? '1px solid rgba(246, 243, 230, 0.28)'
-                  : '1px solid transparent',
-              color: isKeyHover || isPressed ? '#F6F3E6' : padHover ? 'rgba(246,243,230,0.68)' : 'transparent',
-            }}
-          >
-            {item.label}
-          </button>
-        );
-      })}
+      {!isDesktop && !keypadZoomed ? (
+        <button
+          type="button"
+          aria-label="Zoom into keypad"
+          disabled={phase !== 'idle'}
+          onClick={() => setKeypadZoomed(true)}
+          className="absolute -inset-2 cursor-pointer bg-transparent focus:outline-none disabled:cursor-default"
+        />
+      ) : (
+        KEYS.map((item) => {
+          const isPressed = activeKey === item.key;
+          const isKeyHover = hoveredKey === item.key;
+          const showLegend = showMobileLegends || padHover || isKeyHover || isPressed;
+          return (
+            <button
+              key={item.key}
+              type="button"
+              aria-label={item.aria}
+              disabled={phase !== 'idle'}
+              onMouseEnter={() => isDesktop && setHoveredKey(item.key)}
+              onMouseLeave={() => isDesktop && setHoveredKey(null)}
+              onClick={() => {
+                setActiveKey(item.key);
+                pressKey(item.key);
+                window.setTimeout(() => setActiveKey(null), 160);
+              }}
+              className="relative flex cursor-pointer items-center justify-center rounded-[2px] font-mono font-bold transition-all duration-100 focus:outline-none disabled:cursor-default"
+              style={{
+                fontSize: showMobileLegends
+                  ? 'clamp(6px, calc(var(--su) * 0.34), 9px)'
+                  : 'clamp(7px, calc(var(--su) * 0.36), 10px)',
+                transform: isPressed ? 'scale(0.92)' : 'scale(1)',
+                backgroundColor: isPressed
+                  ? 'rgba(137, 2, 5, 0.72)'
+                  : isKeyHover
+                    ? 'rgba(0, 0, 0, 0.55)'
+                    : showMobileLegends
+                      ? 'rgba(0, 0, 0, 0.38)'
+                      : padHover
+                        ? 'rgba(0, 0, 0, 0.25)'
+                        : 'transparent',
+                border: isKeyHover
+                  ? '1px solid rgba(246, 243, 230, 0.9)'
+                  : showMobileLegends || padHover
+                    ? '1px solid rgba(246, 243, 230, 0.28)'
+                    : '1px solid transparent',
+                color:
+                  isKeyHover || isPressed
+                    ? '#F6F3E6'
+                    : showMobileLegends
+                      ? 'rgba(246,243,230,0.82)'
+                      : showLegend
+                        ? 'rgba(246,243,230,0.68)'
+                        : 'transparent',
+              }}
+            >
+              {item.label}
+            </button>
+          );
+        })
+      )}
     </div>
   );
 }
