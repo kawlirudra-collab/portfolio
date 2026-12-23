@@ -69,7 +69,7 @@ export function TabPills<T extends string>({
   return (
     <div
       role="tablist"
-      className={`flex flex-wrap items-center gap-1 border-b ${
+      className={`flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b ${
         dark ? 'border-white/12' : 'border-obsidian/12'
       }`}
     >
@@ -82,7 +82,7 @@ export function TabPills<T extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`relative cursor-pointer px-3 py-2.5 font-sans text-[13px] font-medium tracking-normal transition-colors ${
+            className={`relative shrink-0 cursor-pointer px-3 py-2.5 font-sans text-[13px] font-medium tracking-normal transition-colors ${
               isActive
                 ? dark
                   ? 'text-white'

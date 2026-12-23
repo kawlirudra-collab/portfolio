@@ -19,7 +19,7 @@ export function YellowTagRoom() {
     <SplitLayout
       stageBg="#E5E7EB"
       left={
-        <div className="flex h-full flex-col">
+        <div className="flex flex-col desk:h-full">
           <div className="bg-[#D9DCE1] px-4 pt-2 desk:px-6">
             <TabPills
               tabs={[
@@ -34,7 +34,7 @@ export function YellowTagRoom() {
             />
           </div>
 
-          <div className="scroll-panel relative min-h-0 flex-1 overflow-y-auto">
+          <div className="scroll-panel relative desk:min-h-0 desk:flex-1 desk:overflow-y-auto">
             <AnimatePresence mode="wait">
               {leftTab === 'hardware' && (
                 <motion.div
@@ -43,7 +43,7 @@ export function YellowTagRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-full flex-col items-center justify-center p-5 desk:p-8"
+                  className="flex flex-col items-center justify-center px-4 py-5 desk:h-full desk:p-8"
                 >
                   {/* Product selector pills */}
                   <div className="mb-4 flex flex-wrap justify-center gap-1.5">
@@ -64,8 +64,8 @@ export function YellowTagRoom() {
                   </div>
 
                   {/* Product / With mascot scan card */}
-                  <div className="relative flex w-full max-w-[540px] flex-col items-center gap-4 desk:flex-row desk:items-end desk:justify-center">
-                    <div className="relative aspect-[4/5] w-full max-w-[330px] overflow-hidden rounded-xl border border-obsidian/15 bg-white shadow-2xl">
+                  <div className="relative flex w-full max-w-[540px] flex-row items-end justify-center gap-3 desk:gap-4">
+                    <div className="relative aspect-[4/5] w-full max-w-[215px] overflow-hidden rounded-xl border border-obsidian/15 bg-white shadow-2xl desk:max-w-[330px]">
                       {/* Base studio object render */}
                       <FadeImage
                         src={product.studioSrc}
@@ -123,7 +123,7 @@ export function YellowTagRoom() {
                     </div>
 
                     {/* Small inset mascot reference card */}
-                    <div className="flex w-32 shrink-0 flex-col overflow-hidden rounded-lg border border-obsidian/15 bg-white shadow-md desk:mb-1">
+                    <div className="flex w-[88px] shrink-0 flex-col overflow-hidden rounded-lg border border-obsidian/15 bg-white shadow-md desk:mb-1 desk:w-32">
                       <div className="aspect-[3/4] w-full overflow-hidden bg-[#EDEDED]">
                         <img
                           src={assetUrl('/assets/yellow-tag/yt-mascot-solo.jpg')}
@@ -172,7 +172,7 @@ export function YellowTagRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="h-full"
+                  className="desk:h-full"
                 >
                   <LiveFrame
                     url="https://kawlirudra-collab.github.io/THE-YELLOW-TAG/"
@@ -190,7 +190,7 @@ export function YellowTagRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="h-full"
+                  className="desk:h-full"
                 >
                   <PdfEmbed
                     url={assetUrl('/decks/yellow-tag-pitch-deck.pdf')}

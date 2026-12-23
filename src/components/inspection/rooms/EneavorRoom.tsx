@@ -35,7 +35,7 @@ export function EneavorRoom() {
     <SplitLayout
       stageBg="#15263C"
       left={
-        <div className="flex h-full flex-col text-en-paper">
+        <div className="flex flex-col text-en-paper desk:h-full">
           <div className="bg-[#112033] px-4 pt-2 desk:px-6">
             <TabPills
               tabs={[
@@ -50,7 +50,7 @@ export function EneavorRoom() {
             />
           </div>
 
-          <div className="scroll-panel relative min-h-0 flex-1 overflow-y-auto">
+          <div className="scroll-panel relative desk:min-h-0 desk:flex-1 desk:overflow-y-auto">
             <AnimatePresence mode="wait">
               {leftTab === 'live' && (
                 <motion.div
@@ -59,7 +59,7 @@ export function EneavorRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-full flex-col"
+                  className="flex flex-col desk:h-full"
                 >
                   <div className="flex-1">
                     <LiveFrame
@@ -82,7 +82,7 @@ export function EneavorRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-full flex-col justify-center gap-4 p-6 desk:p-10"
+                  className="flex flex-col justify-center gap-4 p-4 desk:h-full desk:p-10"
                 >
                   <div className="mb-1 font-mono text-[10px] tracking-[0.16em] text-en-paper/65">
                     DELIVERABLES · JUL 2025 – JAN 2026

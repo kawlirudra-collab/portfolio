@@ -20,7 +20,7 @@ export function FumblRoom() {
     <SplitLayout
       stageBg={isDarkStage ? '#000000' : '#F6F3E6'}
       left={
-        <div className="flex h-full flex-col">
+        <div className="flex flex-col desk:h-full">
           <div
             className={`px-4 pt-2 desk:px-6 ${
               isDarkStage ? 'bg-black text-white' : 'bg-alabaster text-obsidian'
@@ -40,7 +40,7 @@ export function FumblRoom() {
             />
           </div>
 
-          <div className="scroll-panel relative min-h-0 flex-1 overflow-y-auto">
+          <div className="scroll-panel relative desk:min-h-0 desk:flex-1 desk:overflow-y-auto">
             <AnimatePresence mode="wait">
               {leftTab === 'demo' && (
                 <motion.div
@@ -49,7 +49,7 @@ export function FumblRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className="flex h-full flex-col items-center justify-center p-5 desk:p-8"
+                  className="flex flex-col items-center justify-center p-4 desk:h-full desk:p-8"
                 >
                   <div className="relative w-full max-w-[740px] overflow-hidden rounded-xl border border-obsidian/10 bg-cream shadow-[0_24px_60px_-20px_rgba(20,21,23,0.22)]">
                     <video
@@ -93,7 +93,7 @@ export function FumblRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className="flex h-full flex-col items-center justify-between bg-black p-5 text-alabaster desk:p-8"
+                  className="flex flex-col items-center justify-between bg-black px-4 py-6 text-alabaster desk:h-full desk:p-8"
                 >
                   <div className="flex w-full max-w-[520px] flex-1 flex-col items-center justify-center">
                     <div className="relative flex w-full items-center justify-center">
@@ -115,7 +115,7 @@ export function FumblRoom() {
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.96 }}
                           transition={{ duration: 0.2 }}
-                          className="mx-12 flex aspect-[4/5] w-full max-w-[340px] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-4 shadow-2xl"
+                          className="mx-11 flex aspect-[4/5] w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-4 shadow-2xl desk:mx-12 desk:max-w-[340px]"
                         >
                           <FadeImage
                             src={currentObj.src}
@@ -141,7 +141,7 @@ export function FumblRoom() {
                   </div>
 
                   {/* Thumbnail strip */}
-                  <div className="mt-4 flex w-full max-w-[540px] items-center justify-center gap-2 overflow-x-auto pb-1">
+                  <div className="mt-4 flex w-full max-w-[540px] items-center justify-start gap-2 overflow-x-auto pb-1 sm:justify-center">
                     {FUMBL_OBJECTS.map((obj, idx) => (
                       <button
                         key={obj.num}
@@ -172,7 +172,7 @@ export function FumblRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className="h-full"
+                  className="desk:h-full"
                 >
                   <LiveFrame
                     url="https://fumbl.fr"

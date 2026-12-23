@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, FileText, Loader2 } from 'lucide-react';
 import type { DropItem } from '../../data/drops';
 import { DECK_REQUEST_TOAST, fileExists } from '../../lib/files';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { RichText, SpecChips, TabPills } from '../ui/Primitives';
 import { useToast } from '../ui/ToastProvider';
 
@@ -16,14 +17,14 @@ export function SplitLayout({
   stageBg: string;
 }) {
   return (
-    <div className="scroll-panel h-[calc(100vh-56px)] overflow-y-auto desk:grid desk:grid-cols-[55fr_45fr] desk:overflow-hidden">
+    <div className="scroll-panel h-full overflow-y-auto overscroll-contain desk:grid desk:grid-cols-[55fr_45fr] desk:overflow-hidden">
       <div
-        className="relative flex min-h-[58vh] flex-col overflow-hidden desk:h-full desk:min-h-0"
+        className="relative flex flex-col desk:h-full desk:overflow-hidden"
         style={{ backgroundColor: stageBg }}
       >
         {left}
       </div>
-      <div className="scroll-panel bg-alabaster px-6 py-8 desk:h-full desk:overflow-y-auto desk:px-14 desk:py-12">
+      <div className="scroll-panel bg-alabaster px-5 pb-[calc(4rem+env(safe-area-inset-bottom))] pt-7 desk:h-full desk:overflow-y-auto desk:px-14 desk:py-12">
         {right}
       </div>
     </div>
@@ -42,7 +43,7 @@ export function DossierPanel({
   const [tab, setTab] = useState<'craft' | 'strategy'>('craft');
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex flex-col desk:min-h-full">
       <div className="font-mono text-[10px] tracking-[0.16em] text-stone desk:text-[10.5px]">
         {drop.eyebrow}
       </div>
@@ -73,7 +74,7 @@ export function DossierPanel({
           layoutGroup={`dossier-tab-${drop.id}`}
         />
 
-        <div className="mt-6 min-h-[150px]">
+        <div className="mt-6 desk:min-h-[150px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab}
@@ -145,11 +146,12 @@ export function LiveFrame({
   autoFallbackMs?: number;
   dark?: boolean;
 }) {
+  const isDesktop = useMediaQuery('(min-width: 900px)');
   const [loaded, setLoaded] = useState(false);
   const [mode, setMode] = useState<'live' | 'static'>('live');
   const [imgSrc, setImgSrc] = useState(fallbackImage);
-  const DESKTOP_W = 1440;
-  const DESKTOP_H = 810;
+  const desktopW = isDesktop ? 1440 : 1280;
+  const desktopH = isDesktop ? 810 : 720;
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [scale, setScale] = useState(0.5);
 
@@ -158,13 +160,13 @@ export function LiveFrame({
     if (!el) return;
     const update = () => {
       const w = el.getBoundingClientRect().width;
-      if (w > 0) setScale(w / DESKTOP_W);
+      if (w > 0) setScale(w / desktopW);
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [desktopW]);
 
   useEffect(() => {
     setLoaded(false);
@@ -180,7 +182,7 @@ export function LiveFrame({
   }, [fallbackImage, mode, loaded, autoFallbackMs]);
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center p-4 desk:p-6">
+    <div className="flex w-full flex-col items-center justify-center p-4 desk:h-full desk:p-6">
       {fallbackImage && (
         <div className="mb-3 flex items-center gap-2 self-center">
           <button
@@ -213,7 +215,7 @@ export function LiveFrame({
           dark ? 'border-white/15 bg-[#121316]' : 'border-obsidian/15 bg-white'
         }`}
         style={{
-          width: 'min(100%, calc((100vh - 220px) * 16 / 9))',
+          width: isDesktop ? 'min(100%, calc((100vh - 220px) * 16 / 9))' : '100%',
         }}
       >
         {/* Browser Chrome Bar */}
@@ -284,8 +286,8 @@ export function LiveFrame({
                 onLoad={() => setLoaded(true)}
                 className="absolute left-0 top-0 z-10 border-0 bg-white"
                 style={{
-                  width: `${DESKTOP_W}px`,
-                  height: `${DESKTOP_H}px`,
+                  width: `${desktopW}px`,
+                  height: `${desktopH}px`,
                   transform: `scale(${scale})`,
                   transformOrigin: 'top left',
                 }}
@@ -309,6 +311,7 @@ export function PdfEmbed({
   accent?: string;
   dark?: boolean;
 }) {
+  const isDesktop = useMediaQuery('(min-width: 900px)');
   const [exists, setExists] = useState<boolean | null>(null);
   const { showToast } = useToast();
 
@@ -334,11 +337,47 @@ export function PdfEmbed({
   }
 
   if (exists) {
+    if (!isDesktop) {
+      return (
+        <div className="p-4">
+          <div
+            className={`w-full rounded-xl border p-5 text-center ${
+              dark
+                ? 'border-white/15 bg-white/[0.04] text-alabaster'
+                : 'border-obsidian/15 bg-white/85 text-obsidian'
+            }`}
+          >
+            <div
+              className="mx-auto flex h-11 w-11 items-center justify-center rounded-full"
+              style={{ backgroundColor: dark ? 'rgba(255,255,255,0.1)' : 'rgba(20,21,23,0.06)' }}
+            >
+              <FileText className="h-5 w-5" style={{ color: accent === '#F6F6F4' ? '#F6F3E6' : '#141517' }} />
+            </div>
+            <div className="mt-3 truncate font-mono text-[11px] opacity-80">
+              {filename}
+            </div>
+            <p className={`mt-1 font-sans text-[12.5px] ${dark ? 'text-white/65' : 'text-stone'}`}>
+              PDF · Tap to view full deck
+            </p>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded px-4 py-3 font-sans text-[13px] font-semibold tracking-normal text-obsidian transition-opacity hover:opacity-90"
+              style={{ backgroundColor: accent === '#F6F6F4' ? '#F6F3E6' : accent }}
+            >
+              {label} ↗
+            </a>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="flex h-full flex-col p-4 desk:p-6">
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <span
-            className={`font-mono text-[10px] tracking-[0.14em] ${
+            className={`truncate font-mono text-[10px] tracking-[0.14em] ${
               dark ? 'text-white/70' : 'text-stone'
             }`}
           >
@@ -348,7 +387,7 @@ export function PdfEmbed({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded px-3 py-1.5 font-sans text-[12.5px] font-semibold tracking-normal text-obsidian transition-opacity hover:opacity-90"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded px-3 py-1.5 font-sans text-[12.5px] font-semibold tracking-normal text-obsidian transition-opacity hover:opacity-90"
             style={{ backgroundColor: accent === '#F6F6F4' ? '#F6F3E6' : accent }}
           >
             {label} ↗

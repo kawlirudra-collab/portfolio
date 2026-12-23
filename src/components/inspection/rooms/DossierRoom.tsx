@@ -13,7 +13,7 @@ export function DossierRoom() {
     <SplitLayout
       stageBg="#141517"
       left={
-        <div className="scroll-panel h-full overflow-y-auto p-6 text-alabaster desk:p-10">
+        <div className="scroll-panel p-5 text-alabaster desk:h-full desk:overflow-y-auto desk:p-10">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
             <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-alabaster">
               EXPERIENCE & EDUCATION
@@ -58,7 +58,7 @@ export function DossierRoom() {
         </div>
       }
       right={
-        <div className="flex min-h-full flex-col">
+        <div className="flex flex-col desk:min-h-full">
           <div className="font-mono text-[10px] tracking-[0.16em] text-stone desk:text-[10.5px]">
             {drop.eyebrow}
           </div>

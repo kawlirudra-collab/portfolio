@@ -23,9 +23,9 @@ export function FastIndex() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="scroll-panel fixed inset-0 z-30 overflow-y-auto bg-alabaster text-obsidian"
+      className="scroll-panel fixed inset-0 z-30 overflow-y-auto overscroll-contain bg-alabaster text-obsidian"
     >
-      <div className="mx-auto max-w-6xl px-6 pb-20 pt-8 desk:px-10 desk:pt-10">
+      <div className="mx-auto max-w-6xl px-6 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 desk:px-10 desk:pt-10">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian/12 pb-6">
           <div>
@@ -92,14 +92,14 @@ export function FastIndex() {
                   className="group flex flex-col overflow-hidden rounded-xl border border-obsidian/12 bg-white/65 transition-all hover:border-obsidian/35 hover:shadow-xl"
                 >
                   <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[150px_1fr]">
-                    <div className="relative flex items-center justify-center bg-obsidian p-4">
-                      <span className="absolute left-2.5 top-2.5 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold text-alabaster">
+                    <div className="relative flex h-full min-h-[120px] min-w-0 items-center justify-center bg-obsidian p-4">
+                      <span className="absolute left-2.5 top-2.5 z-10 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-bold text-alabaster">
                         {d.id}
                       </span>
                       <img
                         src={d.cutout}
                         alt={d.title}
-                        className="h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        className="max-h-24 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <div className="flex flex-col p-5">

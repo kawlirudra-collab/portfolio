@@ -58,7 +58,7 @@ function UnitEconLab() {
   const wNet = Math.max(0, (netContribution / orderValue) * 100);
 
   return (
-    <div className="flex h-full flex-col justify-center p-5 text-alabaster desk:p-8">
+    <div className="flex flex-col justify-center p-4 text-alabaster desk:h-full desk:p-8">
       <div className="mx-auto w-full max-w-[540px] rounded-2xl border border-white/12 bg-[#14151A] p-5 shadow-2xl desk:p-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div>
@@ -228,7 +228,7 @@ export function XenieRoom() {
     <SplitLayout
       stageBg="#0D0D0F"
       left={
-        <div className="flex h-full flex-col text-alabaster">
+        <div className="flex flex-col text-alabaster desk:h-full">
           <div className="bg-[#0D0D0F] px-4 pt-2 desk:px-6">
             <TabPills
               tabs={[
@@ -244,7 +244,7 @@ export function XenieRoom() {
             />
           </div>
 
-          <div className="scroll-panel relative min-h-0 flex-1 overflow-y-auto">
+          <div className="scroll-panel relative desk:min-h-0 desk:flex-1 desk:overflow-y-auto">
             <AnimatePresence mode="wait">
               {leftTab === 'identity' && (
                 <motion.div
@@ -335,7 +335,7 @@ export function XenieRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="h-full"
+                  className="desk:h-full"
                 >
                   <UnitEconLab />
                 </motion.div>
@@ -348,7 +348,7 @@ export function XenieRoom() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="h-full"
+                  className="desk:h-full"
                 >
                   <PdfEmbed
                     url={assetUrl('/decks/xenie-pitch-deck.pdf')}

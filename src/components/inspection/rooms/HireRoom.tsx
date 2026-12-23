@@ -43,7 +43,7 @@ export function HireRoom() {
       stageBg="#0D0D0F"
       left={
         <div
-          className="relative flex h-full flex-col items-center justify-center p-6 text-alabaster desk:p-10"
+          className="relative flex flex-col items-center justify-center px-5 py-7 text-alabaster desk:h-full desk:p-10"
           style={{
             background:
               'radial-gradient(circle at 50% 38%, rgba(137, 2, 5, 0.24) 0%, rgba(13, 13, 15, 0) 58%), #0D0D0F',
@@ -66,7 +66,7 @@ export function HireRoom() {
                 src={assetUrl('/assets/vending/cutouts/slot-hire.png')}
                 alt="Big red button under a flip-up glass cover"
                 draggable={false}
-                className="h-auto w-[210px] select-none object-contain transition-all duration-200 desk:w-[270px]"
+                className="h-auto w-[170px] select-none object-contain transition-all duration-200 desk:w-[270px]"
                 style={{
                   filter: pressed
                     ? 'drop-shadow(0 0 36px rgba(168,6,10,0.85)) drop-shadow(0 16px 24px rgba(0,0,0,0.9))'
@@ -78,14 +78,14 @@ export function HireRoom() {
             {/* CSS Studio Pedestal */}
             <div className="relative -mt-6 flex flex-col items-center" aria-hidden="true">
               <div
-                className="h-7 w-56 rounded-[50%] border border-white/10 desk:w-72"
+                className="h-7 w-44 rounded-[50%] border border-white/10 desk:w-72"
                 style={{
                   background:
                     'radial-gradient(ellipse at center, #2A2C32 0%, #15161A 72%, #0D0D0F 100%)',
                 }}
               />
               <div
-                className="h-14 w-56 -mt-3.5 rounded-b-[12px] desk:w-72"
+                className="h-14 w-44 -mt-3.5 rounded-b-[12px] desk:w-72"
                 style={{
                   background:
                     'linear-gradient(90deg, #0E0F12 0%, #24262C 38%, #1B1C20 65%, #0D0D0F 100%)',
@@ -126,7 +126,7 @@ export function HireRoom() {
         </div>
       }
       right={
-        <div className="flex min-h-full flex-col">
+        <div className="flex flex-col desk:min-h-full">
           <div className="font-mono text-[10px] tracking-[0.16em] text-stone desk:text-[10.5px]">
             {drop.eyebrow}
           </div>
