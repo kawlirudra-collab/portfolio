@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: #F6F3E6;
+  --color-cream: #F5E9DF;
+  --color-enamel: #890205;
+  --color-enamel-bright: #A8060A;
+  --color-obsidian: #141517;
+  --color-showcase: #0D0D0F;
+  --color-stone: #6B6560;
+  --color-wall: #EBE7DF;
+
+  --color-yt: #FFD100;
+  --color-yt-grey: #E5E7EB;
+  --color-xn-lime: #B8FF00;
+  --color-xn-pink: #FF3EA5;
+  --color-en-navy: #15263C;
+  --color-en-paper: #F6F6F4;
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --breakpoint-desk: 900px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: var(--color-wall);
+  color: var(--color-obsidian);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle Kodak film-grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Monochrome OLED scanline + dot-matrix texture for vending LCD */
+.lcd-scan {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    radial-gradient(rgba(255, 210, 140, 0.08) 0.5px, transparent 0.6px);
+  background-size: 100% 2px, 3px 3px;
+}
+
+/* Thin custom scrollbars inside inspection panels */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 101, 96, 0.45) transparent;
+}
+.scroll-panel::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 101, 96, 0.42);
+  border-radius: 9999px;
+}
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 101, 96, 0.65);
+}
+
+/* Custom range sliders for Unit Economics Lab */
+input[type="range"].econ-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].econ-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #B8FF00;
+  border: 2px solid #0D0D0F;
+  box-shadow: 0 0 0 2px rgba(184, 255, 0, 0.3);
+  transition: transform 150ms ease;
+}
+input[type="range"].econ-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].econ-slider.pink::-webkit-slider-thumb {
+  background: #FF3EA5;
+  box-shadow: 0 0 0 2px rgba(255, 62, 165, 0.32);
+}
+input[type="range"].econ-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #B8FF00;
+  border: 2px solid #0D0D0F;
+  box-shadow: 0 0 0 2px rgba(184, 255, 0, 0.3);
+}
+input[type="range"].econ-slider.pink::-moz-range-thumb {
+  background: #FF3EA5;
+  box-shadow: 0 0 0 2px rgba(255, 62, 165, 0.32);
+}
+
+/* Perforated thermal receipt edge */
+.receipt-perf {
+  position: relative;
+  background-color: #FBFAF3;
+}
+.receipt-perf::before,
+.receipt-perf::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: none;
+}
+.receipt-perf::before {
+  top: -10px;
+  background:
+    linear-gradient(-45deg, #FBFAF3 5px, transparent 0),
+    linear-gradient(45deg, #FBFAF3 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+.receipt-perf::after {
+  bottom: -10px;
+  background:
+    linear-gradient(-135deg, #FBFAF3 5px, transparent 0),
+    linear-gradient(135deg, #FBFAF3 5px, transparent 0);
+  background-size: 10px 10px;
+  background-repeat: repeat-x;
+}
+.receipt-barcode {
+  height: 36px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #141517 0px, #141517 2px,
+    transparent 2px, transparent 4px,
+    #141517 4px, #141517 5px,
+    transparent 5px, transparent 8px,
+    #141517 8px, #141517 11px,
+    transparent 11px, transparent 13px,
+    #141517 13px, #141517 14px,
+    transparent 14px, transparent 17px,
+    #141517 17px, #141517 19px,
+    transparent 19px, transparent 21px
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping {
+    animation: none;
+  }
+}

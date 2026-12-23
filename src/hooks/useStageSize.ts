@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react';
+
+export interface StageRect {
+  width: number;
+  height: number;
+  left: number;
+  top: number;
+  isFeathering: boolean;
+}
+
+function computeStageRect(W: number, H: number): StageRect {
+  const coverW = Math.max(W, (H * 16) / 9);
+  const fitW = Math.min((W * 0.98) / 0.4, ((H * 0.98) / 0.86) * (16 / 9));
+  const stageW = Math.min(coverW, fitW);
+  const stageH = (stageW * 9) / 16;
+  const left = (W - stageW) / 2;
+  const top = (H - stageH) / 2;
+  const isFeathering = stageW < coverW - 2;
+  return { width: stageW, height: stageH, left, top, isFeathering };
+}
+
+export function useStageSize(): StageRect {
+  const [rect, setRect] = useState<StageRect>(() => {
+    if (typeof window === 'undefined') {
+      return { width: 1280, height: 720, left: 0, top: 0, isFeathering: false };
+    }
+    return computeStageRect(window.innerWidth, window.innerHeight);
+  });
+
+  useEffect(() => {
+    const update = () => {
+      setRect(computeStageRect(window.innerWidth, window.innerHeight));
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  return rect;
+}
